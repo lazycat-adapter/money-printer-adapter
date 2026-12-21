@@ -1,0 +1,2 @@
+# money-printer-adapter
+LazyCat adapter for harry0703/moneyprinterturbo (Cloner 67e90dd109d84085648369be0f83f5823c3d0681cee6928b1e77faa2e1f8e2ef)
