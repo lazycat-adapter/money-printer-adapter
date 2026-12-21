@@ -6,7 +6,7 @@ source:
     revision: 9cd4b27d170ef039b462db7f1d0fd62b705eb193
     tag: v1.3.13
 fingerprint: sha256:82221188f1c1d998e7da160907bdd563105187315ef5a1a46c029578c3f2698d
-status: packaged
+status: submitted
 images:
     - id: web
       source_ref: ghcr.io/harry0703/moneyprinterturbo:1.3.13@sha256:b12fd379e845e3ad7a4371a8de053b331c0432a8add1558c77b698c094149e15
@@ -80,3 +80,18 @@ application:
 
         **完整变更记录** · [v1.3.12...v1.3.13](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.12...v1.3.13)
 packaged_at: 2026-12-21T10:10:46.467905561Z
+reviews:
+    - id: 25842
+      source:
+        kind: git
+        version: 1.3.13
+        ref: refs/tags/v1.3.13
+        revision: 9cd4b27d170ef039b462db7f1d0fd62b705eb193
+        tag: v1.3.13
+      fingerprint: sha256:82221188f1c1d998e7da160907bdd563105187315ef5a1a46c029578c3f2698d
+      application_version: 1.3.14
+      lpk_sha256: 7adb916a36b37be7eaddf225b6374b33ce1ae7bf9ceffe77f9017d82338f9dfa
+      status: waiting
+      created_at: 2026-12-21T10:11:08.204Z
+      submitted_at: 2026-12-21T10:11:08.351790249Z
+      checked_at: 2026-12-21T10:11:08.351790963Z
