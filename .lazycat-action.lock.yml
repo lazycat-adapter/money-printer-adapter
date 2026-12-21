@@ -1,0 +1,82 @@
+version: 2
+source:
+    kind: git
+    version: 1.3.13
+    ref: refs/tags/v1.3.13
+    revision: 9cd4b27d170ef039b462db7f1d0fd62b705eb193
+    tag: v1.3.13
+fingerprint: sha256:82221188f1c1d998e7da160907bdd563105187315ef5a1a46c029578c3f2698d
+status: packaged
+images:
+    - id: web
+      source_ref: ghcr.io/harry0703/moneyprinterturbo:1.3.13@sha256:b12fd379e845e3ad7a4371a8de053b331c0432a8add1558c77b698c094149e15
+      source_digest: sha256:b12fd379e845e3ad7a4371a8de053b331c0432a8add1558c77b698c094149e15
+      runtime_ref: registry.lazycat.cloud/peter/harry0703/moneyprinterturbo:c809b209c19985fa
+application:
+    package: app.ikw.lzc.moneyprinterturbo
+    version: 1.3.14
+    lpk_sha256: 7adb916a36b37be7eaddf225b6374b33ce1ae7bf9ceffe77f9017d82338f9dfa
+    changelog: |-
+        Upstream 1.3.14
+        [English](#en-v1.3.13) | [中文](#cn-v1.3.13)
+
+        <h2 id="en-v1.3.13">Highlights</h2>
+
+        - Redesigned **provider settings** in the WebUI and desktop app. Open settings directly from the LLM, material source, or voiceover selector. Search providers, filter by configuration status, and see which provider is in use.
+        - Added a **searchable voice picker**. Search by name, language, or model and filter by region, voice type, or gender where supported. Changing filters keeps your current voice selected.
+        - Improved **generation progress and task management**. Follow each step from script generation to rendering, view logs, and copy remote task IDs. Task history now supports pagination and asks for confirmation before deleting a task and its files.
+        - Added **HiAPI** for text and video generation in the WebUI, API, and CLI. Text-to-video defaults to Seedance 2.0 Mini and also supports Seedance 2.0 Fast, Seedance 2.0, Seedance 2.5, and LTX 2.5 Fast. Paid video generation requires confirmation.
+        - Added **Brocoding, Inference.net, airub, and bf16.ai** as LLM providers.
+
+        ## Fixes and Improvements
+
+        - Fixed dropdowns in the macOS desktop app that fell back to a system menu. Model names now appear on a separate line, and grouped options show configuration status and a checkmark next to the current selection.
+        - Updated the first-run guide to walk through LLM, material, and voiceover setup. The subtitle font picker now shows the font name and file path.
+        - Batch results now use a single player to preview the selected video. Each video still has its own download button.
+        - If the account or endpoint changes while a LoomLoom batch script job is running, polling pauses and the remote task ID is kept. Restore the original settings to resume polling.
+        - Fixed missing words in Whisper subtitles when a word has zero duration. Subtitle correction now accepts tabs around the `-->` separator in SRT files.
+        - Image upload errors now identify the detected format when it differs from the file extension.
+        - Docker builds switch mirrors sooner when an APT mirror is unreachable. Set `APT_FORCE_IPV4=true` at build time to use IPv4 for APT.
+        - Raised the minimum supported versions of `PyJWT` to `2.15.0` and `filelock` to `4.3.0`.
+
+        ## What's Changed
+
+        - WebUI, provider settings, voice picker, and task management. [#1905](https://github.com/harry0703/MoneyPrinterTurbo/pull/1905)
+        - HiAPI text and video generation. [HiAPI](https://github.com/harry0703/MoneyPrinterTurbo/commit/282965c68e)
+        - New LLM providers by @jukeloxx, @atbe, @airub-ru, and @FiendSaws. [#1885](https://github.com/harry0703/MoneyPrinterTurbo/pull/1885) · [#1887](https://github.com/harry0703/MoneyPrinterTurbo/pull/1887) · [#1906](https://github.com/harry0703/MoneyPrinterTurbo/pull/1906) · [#1908](https://github.com/harry0703/MoneyPrinterTurbo/pull/1908)
+        - Whisper subtitle timing and SRT correction by @dsmolchanov and @luxiaoyu070. [#1903](https://github.com/harry0703/MoneyPrinterTurbo/pull/1903) · [#1909](https://github.com/harry0703/MoneyPrinterTurbo/pull/1909)
+        - Docker builds, image upload errors, and dependency updates by @kingjethro999. [#1878](https://github.com/harry0703/MoneyPrinterTurbo/pull/1878) · [#1883](https://github.com/harry0703/MoneyPrinterTurbo/pull/1883) · [#1880](https://github.com/harry0703/MoneyPrinterTurbo/pull/1880) · [#1895](https://github.com/harry0703/MoneyPrinterTurbo/pull/1895)
+
+        **Full Changelog** · [v1.3.12...v1.3.13](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.12...v1.3.13)
+
+        ---
+
+        <h2 id="cn-v1.3.13">重点更新</h2>
+
+        - 重新设计 WebUI 和桌面版的**服务商设置**。可从「大模型」「素材来源」「配音服务」旁的「配置服务商」直接进入对应设置，搜索服务商、按配置状态筛选，并查看当前使用的服务商。
+        - 新增**音色搜索与筛选**。可按名称、语言或模型搜索音色，并根据服务商支持的选项，按地区、音色类型或性别筛选。切换筛选条件时保留已选音色。
+        - 改进**生成进度和任务管理**。从文案生成到视频合成，可逐步查看进度和运行日志，复制远端任务 ID。历史任务支持分页，删除任务及其生成文件前会再次确认。
+        - 新增 **HiAPI 大模型和文生视频**，支持 WebUI、API 和 CLI。文生视频默认使用 Seedance 2.0 Mini，也可选择 Seedance 2.0 Fast、Seedance 2.0、Seedance 2.5 和 LTX 2.5 Fast。提交付费视频生成任务前需确认费用。
+        - 新增 **Brocoding、Inference.net、airub 和 bf16.ai** 大模型服务。
+
+        ## 修复与改进
+
+        - 修复 macOS 桌面版下拉列表退回系统菜单的问题。模型名称单独显示在第二行，分组列表中可查看配置状态，当前选项旁显示勾选标记。
+        - 更新首次使用引导，分步介绍大模型、素材来源和配音服务的配置方法。选择字幕字体时可同时查看字体名称和文件路径。
+        - 批量生成视频后，可在同一个播放器中切换预览，每个视频仍可单独下载。
+        - 胜算云批量生成文案期间，如果切换账号或服务地址，系统会暂停查询并保留远端任务 ID。恢复原配置后可继续查询。
+        - 修复 Whisper 识别出的部分词语因持续时间为零而未显示在字幕中的问题。校正 SRT 字幕时，支持时间轴分隔符 `-->` 前后使用制表符。
+        - 上传图片时，如果文件扩展名与实际格式不符，错误提示会显示检测到的图片格式。
+        - Docker 构建遇到无法连接的 APT 镜像源时，会更快切换到备用源。构建时可设置 `APT_FORCE_IPV4=true`，让 APT 使用 IPv4。
+        - 将 `PyJWT` 和 `filelock` 的最低版本分别提高到 `2.15.0` 和 `4.3.0`。
+
+        ## 主要变更
+
+        - WebUI、服务商设置、音色选择和任务管理改进。 [#1905](https://github.com/harry0703/MoneyPrinterTurbo/pull/1905)
+        - HiAPI 大模型和文生视频接入。 [HiAPI](https://github.com/harry0703/MoneyPrinterTurbo/commit/282965c68e)
+        - 新增大模型服务，感谢 @jukeloxx、@atbe、@airub-ru 和 @FiendSaws。 [#1885](https://github.com/harry0703/MoneyPrinterTurbo/pull/1885) · [#1887](https://github.com/harry0703/MoneyPrinterTurbo/pull/1887) · [#1906](https://github.com/harry0703/MoneyPrinterTurbo/pull/1906) · [#1908](https://github.com/harry0703/MoneyPrinterTurbo/pull/1908)
+        - Whisper 字幕时间处理和 SRT 字幕校正，感谢 @dsmolchanov 和 @luxiaoyu070。 [#1903](https://github.com/harry0703/MoneyPrinterTurbo/pull/1903) · [#1909](https://github.com/harry0703/MoneyPrinterTurbo/pull/1909)
+        - Docker 构建、图片上传错误提示和依赖更新，感谢 @kingjethro999。 [#1878](https://github.com/harry0703/MoneyPrinterTurbo/pull/1878) · [#1883](https://github.com/harry0703/MoneyPrinterTurbo/pull/1883) · [#1880](https://github.com/harry0703/MoneyPrinterTurbo/pull/1880) · [#1895](https://github.com/harry0703/MoneyPrinterTurbo/pull/1895)
+
+        **完整变更记录** · [v1.3.12...v1.3.13](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.12...v1.3.13)
+packaged_at: 2026-12-21T10:10:46.467905561Z
