@@ -12,4 +12,4 @@ locales:
 min_os_version: 1.5.0
 name: MoneyPrinterTurbo 短视频生成器
 package: app.ikw.lzc.moneyprinterturbo
-version: 1.3.14
+version: 1.3.15

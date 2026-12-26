@@ -1,85 +1,89 @@
 version: 2
 source:
     kind: git
-    version: 1.3.13
-    ref: refs/tags/v1.3.13
-    revision: 9cd4b27d170ef039b462db7f1d0fd62b705eb193
-    tag: v1.3.13
-fingerprint: sha256:82221188f1c1d998e7da160907bdd563105187315ef5a1a46c029578c3f2698d
-status: submitted
+    version: 1.3.14
+    ref: refs/tags/v1.3.14
+    revision: 981eb45ad52f296f5ef04fdd34080eba1f539980
+    tag: v1.3.14
+fingerprint: sha256:8e498206b2c904d9199b77eeeeb88d9ad4fa5dc4cba4fe5aa5a3bf68869c5712
+status: packaged
 images:
     - id: web
-      source_ref: ghcr.io/harry0703/moneyprinterturbo:1.3.13@sha256:b12fd379e845e3ad7a4371a8de053b331c0432a8add1558c77b698c094149e15
-      source_digest: sha256:b12fd379e845e3ad7a4371a8de053b331c0432a8add1558c77b698c094149e15
-      runtime_ref: registry.lazycat.cloud/peter/harry0703/moneyprinterturbo:c809b209c19985fa
+      source_ref: ghcr.io/harry0703/moneyprinterturbo:1.3.14@sha256:b145329c1f0d4a4beb6017c394ef534ae78339e4f6fc91441d7488c21e8eec21
+      source_digest: sha256:b145329c1f0d4a4beb6017c394ef534ae78339e4f6fc91441d7488c21e8eec21
+      runtime_ref: registry.lazycat.cloud/peter/harry0703/moneyprinterturbo:22b93cc41f49a587
 application:
     package: app.ikw.lzc.moneyprinterturbo
-    version: 1.3.14
-    lpk_sha256: 7adb916a36b37be7eaddf225b6374b33ce1ae7bf9ceffe77f9017d82338f9dfa
+    version: 1.3.15
+    lpk_sha256: 137304adddac4729c70c3ddcfe9f64842238a50d97fec1c32d193481044495cf
     changelog: |-
-        Upstream 1.3.14
-        [English](#en-v1.3.13) | [中文](#cn-v1.3.13)
+        Upstream 1.3.15
+        [English](#en-v1.3.14) | [中文](#cn-v1.3.14)
 
-        <h2 id="en-v1.3.13">Highlights</h2>
+        <h2 id="en-v1.3.14">Highlights</h2>
 
-        - Redesigned **provider settings** in the WebUI and desktop app. Open settings directly from the LLM, material source, or voiceover selector. Search providers, filter by configuration status, and see which provider is in use.
-        - Added a **searchable voice picker**. Search by name, language, or model and filter by region, voice type, or gender where supported. Changing filters keeps your current voice selected.
-        - Improved **generation progress and task management**. Follow each step from script generation to rendering, view logs, and copy remote task IDs. Task history now supports pagination and asks for confirmation before deleting a task and its files.
-        - Added **HiAPI** for text and video generation in the WebUI, API, and CLI. Text-to-video defaults to Seedance 2.0 Mini and also supports Seedance 2.0 Fast, Seedance 2.0, Seedance 2.5, and LTX 2.5 Fast. Paid video generation requires confirmation.
-        - Added **Brocoding, Inference.net, airub, and bf16.ai** as LLM providers.
+        - Added **HotAPI** for script and video generation. Use one API key for both, or set a separate key for video. Text-to-video defaults to MiniMax H3 and also supports Seedance 2.0 Mini, Seedance 2.6 Flash, Seedance 2.6, Wan 3.0, HappyWan, and Berry 1.0. Paid video generation requires confirmation.
+        - Added **Yir, ImagineArt, Pixel Router, and MartLLM** as text-to-video sources. **Jalapeno Cloud** now supports MiniMax H3 and HappyWan alongside Seedance 2.5. Selecting a model fills in its API endpoint and preserves custom proxy URLs.
+        - Added **ClipCloud** as an AI image source. Generate an image for each script segment and turn it into a video clip. Choose a style or let the app pick one based on the video’s aspect ratio.
+        - Added **voiceovers and AI background music via useapi.net**. Choose voices from Kling, Google Vids, MiniMax, or Mureka. Describe the music style to generate an instrumental track for each video. The CLI asks for confirmation before submitting paid audio jobs.
+        - Added **Aniwaffle** anime-style voices for English and Japanese scripts. With the stereo model, you can pan voices left, right, or center using tags in the script.
+        - Improved **multilingual subtitles**. Hindi and other languages that use Devanagari now render vowel signs and combined characters correctly. Thai tone marks appear above vowels. You can also set `language` under `[whisper]` in `config.toml` to specify the spoken language, or leave it blank for automatic detection.
+        - Added **Rapid-MLX** for local inference on Apple Silicon Macs. Connect to a separately running Rapid-MLX server to generate scripts and search terms. Other new LLM providers include **88API, A6API, AIGROW, Atlara, BeatAPI, BullModel, Fluence, Guts Verse, HaryAI, Hopscotch, Infer, Kunavo, RuAPI, Scenepond, Sidehop, and Xindu**.
 
         ## Fixes and Improvements
 
-        - Fixed dropdowns in the macOS desktop app that fell back to a system menu. Model names now appear on a separate line, and grouped options show configuration status and a checkmark next to the current selection.
-        - Updated the first-run guide to walk through LLM, material, and voiceover setup. The subtitle font picker now shows the font name and file path.
-        - Batch results now use a single player to preview the selected video. Each video still has its own download button.
-        - If the account or endpoint changes while a LoomLoom batch script job is running, polling pauses and the remote task ID is kept. Restore the original settings to resume polling.
-        - Fixed missing words in Whisper subtitles when a word has zero duration. Subtitle correction now accepts tabs around the `-->` separator in SRT files.
-        - Image upload errors now identify the detected format when it differs from the file extension.
-        - Docker builds switch mirrors sooner when an APT mirror is unreachable. Set `APT_FORCE_IPV4=true` at build time to use IPv4 for APT.
-        - Raised the minimum supported versions of `PyJWT` to `2.15.0` and `filelock` to `4.3.0`.
+        - The WebUI and desktop app now show the active LLM first among configured providers. Added Ukrainian as a script language and fixed the keyword limit when the model returns several terms separated by commas.
+        - You can now upload WebP images as local materials. Indexed PNGs retain their transparency. Large photos render at the output resolution to reduce processing time. Fixed incorrect playback speed for variable-frame-rate video.
+        - When matching footage to the script, replacement clips now stay in the original position. If a topic comes up again later, its footage appears at that point in the video, including in batch runs.
+        - Interrupted downloads of paid video clips now retry without submitting another generation request. Yir reuses the same request key on retries, and ImagineArt submissions that time out with HTTP 408 are marked as unconfirmed.
+        - Fixed uploaded voiceovers that ended early or left extra silence at the end of the video. Uploaded background music now loops without silent gaps.
+        - Narration now recognizes pause tags in milliseconds, such as `[pause: 500ms]`, and accepts decimal commas. Generated scripts keep pause tags when requested, and social captions omit them. Long social titles and captions now end at word boundaries.
+        - Improved line wrapping for Chinese and mixed-language subtitles. Names, abbreviations, list numbers, and decimals are less likely to split across lines. Fixed clipped text on subtitle backgrounds. Empty updates now leave existing subtitles intact, and incomplete SRT entries are skipped.
+        - OpenRouter now defaults to `openrouter/free` after the previous model was retired. Qwen retries on the multimodal endpoint when the text endpoint rejects a multimodal model.
+        - Added standalone **PixelDojo** and **Magic Hour** scripts to generate images and clips for use as local materials. Use `--resume` with the original job ID to retrieve a result without starting a new job.
 
         ## What's Changed
 
-        - WebUI, provider settings, voice picker, and task management. [#1905](https://github.com/harry0703/MoneyPrinterTurbo/pull/1905)
-        - HiAPI text and video generation. [HiAPI](https://github.com/harry0703/MoneyPrinterTurbo/commit/282965c68e)
-        - New LLM providers by @jukeloxx, @atbe, @airub-ru, and @FiendSaws. [#1885](https://github.com/harry0703/MoneyPrinterTurbo/pull/1885) · [#1887](https://github.com/harry0703/MoneyPrinterTurbo/pull/1887) · [#1906](https://github.com/harry0703/MoneyPrinterTurbo/pull/1906) · [#1908](https://github.com/harry0703/MoneyPrinterTurbo/pull/1908)
-        - Whisper subtitle timing and SRT correction by @dsmolchanov and @luxiaoyu070. [#1903](https://github.com/harry0703/MoneyPrinterTurbo/pull/1903) · [#1909](https://github.com/harry0703/MoneyPrinterTurbo/pull/1909)
-        - Docker builds, image upload errors, and dependency updates by @kingjethro999. [#1878](https://github.com/harry0703/MoneyPrinterTurbo/pull/1878) · [#1883](https://github.com/harry0703/MoneyPrinterTurbo/pull/1883) · [#1880](https://github.com/harry0703/MoneyPrinterTurbo/pull/1880) · [#1895](https://github.com/harry0703/MoneyPrinterTurbo/pull/1895)
+        - HotAPI text and video generation, Jalapeno Cloud models, and provider selection. [HotAPI](https://github.com/harry0703/MoneyPrinterTurbo/commit/270b5b79) · [Jalapeno Cloud](https://github.com/harry0703/MoneyPrinterTurbo/commit/fb5ea214) · [WebUI](https://github.com/harry0703/MoneyPrinterTurbo/commit/1e44d3ca)
+        - AI video and image sources by @GargantuaX, @sx4im, @blovett80, @al-global-tech, and @alexmrgit. [#1896](https://github.com/harry0703/MoneyPrinterTurbo/pull/1896) · [#1922](https://github.com/harry0703/MoneyPrinterTurbo/pull/1922) · [#1921](https://github.com/harry0703/MoneyPrinterTurbo/pull/1921) · [#1925](https://github.com/harry0703/MoneyPrinterTurbo/pull/1925) · [#1924](https://github.com/harry0703/MoneyPrinterTurbo/pull/1924) · [#1981](https://github.com/harry0703/MoneyPrinterTurbo/pull/1981) · [#1870](https://github.com/harry0703/MoneyPrinterTurbo/pull/1870)
+        - useapi.net voiceovers and music, CLI charge confirmation, and Aniwaffle stereo narration by @useapi and @tarafans. [#1785](https://github.com/harry0703/MoneyPrinterTurbo/pull/1785) · [#1916](https://github.com/harry0703/MoneyPrinterTurbo/pull/1916) · [#1983](https://github.com/harry0703/MoneyPrinterTurbo/pull/1983)
+        - 88API and A6API language models. [88API](https://github.com/harry0703/MoneyPrinterTurbo/commit/ed3d2574) · [A6API](https://github.com/harry0703/MoneyPrinterTurbo/commit/3140927f)
+        - Kunavo, RuAPI, Infer, Fluence, Atlara, and Hopscotch by @cooldk, @RuAPI-ai, @tarunspandit, @danielsdlv, @sachinkrgarg, and @robpalumbowow. [#1911](https://github.com/harry0703/MoneyPrinterTurbo/pull/1911) · [#1912](https://github.com/harry0703/MoneyPrinterTurbo/pull/1912) · [#1886](https://github.com/harry0703/MoneyPrinterTurbo/pull/1886) · [#1917](https://github.com/harry0703/MoneyPrinterTurbo/pull/1917) · [#1898](https://github.com/harry0703/MoneyPrinterTurbo/pull/1898) · [#1918](https://github.com/harry0703/MoneyPrinterTurbo/pull/1918)
+        - AIGROW, BullModel, BeatAPI, Rapid-MLX, and Sidehop by @guglielmo-io, @BullModel, @erickkkyt, @raullenchai, and @hotairbag. [#1828](https://github.com/harry0703/MoneyPrinterTurbo/pull/1828) · [#1946](https://github.com/harry0703/MoneyPrinterTurbo/pull/1946) · [#1949](https://github.com/harry0703/MoneyPrinterTurbo/pull/1949) · [#1952](https://github.com/harry0703/MoneyPrinterTurbo/pull/1952) · [#1954](https://github.com/harry0703/MoneyPrinterTurbo/pull/1954)
+        - Guts Verse, HaryAI, Scenepond, and Xindu by @bynguts, @sunsiyuan, @lingozhi, and @honqusafu-eng. [#1958](https://github.com/harry0703/MoneyPrinterTurbo/pull/1958) · [#1973](https://github.com/harry0703/MoneyPrinterTurbo/pull/1973) · [#1978](https://github.com/harry0703/MoneyPrinterTurbo/pull/1978) · [#1982](https://github.com/harry0703/MoneyPrinterTurbo/pull/1982) · [#1940](https://github.com/harry0703/MoneyPrinterTurbo/pull/1940)
+        - OpenRouter and Qwen compatibility, keyword limits, and Ukrainian scripts by @emaliahiggins, @b84330808, @huarunkai, and @vksmilestudio. [#1914](https://github.com/harry0703/MoneyPrinterTurbo/pull/1914) · [#1951](https://github.com/harry0703/MoneyPrinterTurbo/pull/1951) · [#1928](https://github.com/harry0703/MoneyPrinterTurbo/pull/1928) · [#1937](https://github.com/harry0703/MoneyPrinterTurbo/pull/1937)
+        - Local images, photo rendering, and variable-frame-rate video by @vksmilestudio, @skssingh-source, and @tanmaythanvi. [#1926](https://github.com/harry0703/MoneyPrinterTurbo/pull/1926) · [#1939](https://github.com/harry0703/MoneyPrinterTurbo/pull/1939) · [#1963](https://github.com/harry0703/MoneyPrinterTurbo/pull/1963) · [#1938](https://github.com/harry0703/MoneyPrinterTurbo/pull/1938)
+        - Footage order and video download retries by @skssingh-source, @qiushi-dev, and @samuelxiong630. [#1945](https://github.com/harry0703/MoneyPrinterTurbo/pull/1945) · [#1977](https://github.com/harry0703/MoneyPrinterTurbo/pull/1977) · [#1979](https://github.com/harry0703/MoneyPrinterTurbo/pull/1979)
+        - Custom audio duration, background music loops, and timing without narration by @tanmaythanvi, @clean99, and @Jivhesh. [#1959](https://github.com/harry0703/MoneyPrinterTurbo/pull/1959) · [#1984](https://github.com/harry0703/MoneyPrinterTurbo/pull/1984) · [#1966](https://github.com/harry0703/MoneyPrinterTurbo/pull/1966)
+        - Pause tags and social captions by @adityajai119, @nachiiiket, @skssingh-source, @Swarnasis, and @Jivhesh. [#1864](https://github.com/harry0703/MoneyPrinterTurbo/pull/1864) · [#1935](https://github.com/harry0703/MoneyPrinterTurbo/pull/1935) · [#1941](https://github.com/harry0703/MoneyPrinterTurbo/pull/1941) · [#1942](https://github.com/harry0703/MoneyPrinterTurbo/pull/1942) · [#1971](https://github.com/harry0703/MoneyPrinterTurbo/pull/1971) · [#1975](https://github.com/harry0703/MoneyPrinterTurbo/pull/1975)
+        - Whisper language selection, Devanagari, Thai, and subtitle backgrounds by @vybhvdev, @devanshupathak02, @lutfur-rahman-build, @tanmaythanvi, and @qiushi-dev. [#1920](https://github.com/harry0703/MoneyPrinterTurbo/pull/1920) · [#1900](https://github.com/harry0703/MoneyPrinterTurbo/pull/1900) · [#1915](https://github.com/harry0703/MoneyPrinterTurbo/pull/1915) · [#1950](https://github.com/harry0703/MoneyPrinterTurbo/pull/1950) · [#1976](https://github.com/harry0703/MoneyPrinterTurbo/pull/1976)
+        - Subtitle wrapping for names, abbreviations, and numbers by @kwy404, @skssingh-source, @vksmilestudio, @MaxUaLLM, @VxASI, @whoashish115, @Jivhesh, and @Rafaelrr5. [#1931](https://github.com/harry0703/MoneyPrinterTurbo/pull/1931) · [#1936](https://github.com/harry0703/MoneyPrinterTurbo/pull/1936) · [#1944](https://github.com/harry0703/MoneyPrinterTurbo/pull/1944) · [#1947](https://github.com/harry0703/MoneyPrinterTurbo/pull/1947) · [#1955](https://github.com/harry0703/MoneyPrinterTurbo/pull/1955) · [#1956](https://github.com/harry0703/MoneyPrinterTurbo/pull/1956) · [#1960](https://github.com/harry0703/MoneyPrinterTurbo/pull/1960) · [#1961](https://github.com/harry0703/MoneyPrinterTurbo/pull/1961) · [#1970](https://github.com/harry0703/MoneyPrinterTurbo/pull/1970)
+        - Mixed-language and Chinese subtitles, SRT reading and writing by @skssingh-source, @Jivhesh, and @volkan-creator. [#1934](https://github.com/harry0703/MoneyPrinterTurbo/pull/1934) · [#1974](https://github.com/harry0703/MoneyPrinterTurbo/pull/1974) · [#1986](https://github.com/harry0703/MoneyPrinterTurbo/pull/1986) · [#1987](https://github.com/harry0703/MoneyPrinterTurbo/pull/1987)
+        - PixelDojo and Magic Hour scripts and packaging documentation by @blovett80, @runshouse, and @iannini25. [#1929](https://github.com/harry0703/MoneyPrinterTurbo/pull/1929) · [#1953](https://github.com/harry0703/MoneyPrinterTurbo/pull/1953) · [#1923](https://github.com/harry0703/MoneyPrinterTurbo/pull/1923)
 
-        **Full Changelog** · [v1.3.12...v1.3.13](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.12...v1.3.13)
+        **Full Changelog** · [v1.3.13...v1.3.14](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.13...v1.3.14)
 
         ---
 
-        <h2 id="cn-v1.3.13">重点更新</h2>
+        <h2 id="cn-v1.3.14">重点更新</h2>
 
-        - 重新设计 WebUI 和桌面版的**服务商设置**。可从「大模型」「素材来源」「配音服务」旁的「配置服务商」直接进入对应设置，搜索服务商、按配置状态筛选，并查看当前使用的服务商。
-        - 新增**音色搜索与筛选**。可按名称、语言或模型搜索音色，并根据服务商支持的选项，按地区、音色类型或性别筛选。切换筛选条件时保留已选音色。
-        - 改进**生成进度和任务管理**。从文案生成到视频合成，可逐步查看进度和运行日志，复制远端任务 ID。历史任务支持分页，删除任务及其生成文件前会再次确认。
-        - 新增 **HiAPI 大模型和文生视频**，支持 WebUI、API 和 CLI。文生视频默认使用 Seedance 2.0 Mini，也可选择 Seedance 2.0 Fast、Seedance 2.0、Seedance 2.5 和 LTX 2.5 Fast。提交付费视频生成任务前需确认费用。
-        - 新增 **Brocoding、Inference.net、airub 和 bf16.ai** 大模型服务。
+        - 新增 **HotAPI 大模型和文生视频**。生成文案和视频可共用一个 API Key，也可单独设置视频密钥。文生视频默认使用 MiniMax H3，还可选择 Seedance 2.0 Mini、Seedance 2.6 Flash、Seedance 2.6、Wan 3.0、HappyWan 和 Berry 1.0。提交付费视频生成任务前需确认费用。
+        - 新增 **Yir、ImagineArt、Pixel Router 和 MartLLM** 文生视频素材来源。**Jalapeno Cloud** 在 Seedance 2.5 的基础上新增 MiniMax H3 和 HappyWan。选择模型时自动填入对应的接口地址，保留手动配置的代理地址。
+        - 新增 **ClipCloud AI 图片**素材来源，按文案分段生成图片，再将图片转成视频片段。可手动选择风格，也可根据视频画幅自动匹配。
+        - 新增 **useapi.net 配音和 AI 背景音乐**。配音服务可选 Kling（可灵）、Google Vids、MiniMax 或 Mureka。输入音乐风格后，可为每条视频分别生成一段纯音乐。通过 CLI 提交付费音频任务前需确认费用。
+        - 新增 **Aniwaffle 英语和日语动漫风格配音**。使用立体声模型时，可在文案中用标签指定声音从左侧、右侧或中央传出。
+        - 改进**多语言字幕**。修复印地语等天城文字幕的元音符号错位和连字拆分问题，避免泰语声调符号与元音重叠。可在 `config.toml` 的 `[whisper]` 下设置 `language` 指定语音识别语言，留空时自动检测。
+        - 新增 **Rapid-MLX** 本地大模型支持。在搭载 Apple 芯片的 Mac 上，可连接单独启动的 Rapid-MLX 服务，生成文案和搜索关键词。另新增 **88API、A6API、AIGROW、Atlara、BeatAPI、BullModel、Fluence、Guts Verse、HaryAI、Hopscotch、Infer、Kunavo、RuAPI、Scenepond、Sidehop 和 Xindu** 大模型服务。
 
         ## 修复与改进
 
-        - 修复 macOS 桌面版下拉列表退回系统菜单的问题。模型名称单独显示在第二行，分组列表中可查看配置状态，当前选项旁显示勾选标记。
-        - 更新首次使用引导，分步介绍大模型、素材来源和配音服务的配置方法。选择字幕字体时可同时查看字体名称和文件路径。
-        - 批量生成视频后，可在同一个播放器中切换预览，每个视频仍可单独下载。
-        - 胜算云批量生成文案期间，如果切换账号或服务地址，系统会暂停查询并保留远端任务 ID。恢复原配置后可继续查询。
-        - 修复 Whisper 识别出的部分词语因持续时间为零而未显示在字幕中的问题。校正 SRT 字幕时，支持时间轴分隔符 `-->` 前后使用制表符。
-        - 上传图片时，如果文件扩展名与实际格式不符，错误提示会显示检测到的图片格式。
-        - Docker 构建遇到无法连接的 APT 镜像源时，会更快切换到备用源。构建时可设置 `APT_FORCE_IPV4=true`，让 APT 使用 IPv4。
-        - 将 `PyJWT` 和 `filelock` 的最低版本分别提高到 `2.15.0` 和 `4.3.0`。
+        - WebUI 和桌面版在「已配置」分组中优先显示当前使用的大模型服务。文案语言新增乌克兰语。修复模型返回用逗号分隔的多个关键词时，关键词数量超出设定上限的问题。
+        - 本地素材支持 WebP 图片，使用索引色 PNG 时保留透明区域。大图按视频输出尺寸渲染，减少处理开销。修复可变帧率视频播放速度异常的问题。
+        - 启用「按文案顺序匹配画面」后，下载失败时补选的素材会放回原位。批量生成时，同一主题在文案中多次出现，对应画面也会按各自的位置播放。
+        - 已付费生成的视频片段下载中断时，自动重试下载，不重复提交生成任务。Yir 重试时复用原请求标识，ImagineArt 提交超时并返回 HTTP 408 时将任务标记为「未确
 
-        ## 主要变更
-
-        - WebUI、服务商设置、音色选择和任务管理改进。 [#1905](https://github.com/harry0703/MoneyPrinterTurbo/pull/1905)
-        - HiAPI 大模型和文生视频接入。 [HiAPI](https://github.com/harry0703/MoneyPrinterTurbo/commit/282965c68e)
-        - 新增大模型服务，感谢 @jukeloxx、@atbe、@airub-ru 和 @FiendSaws。 [#1885](https://github.com/harry0703/MoneyPrinterTurbo/pull/1885) · [#1887](https://github.com/harry0703/MoneyPrinterTurbo/pull/1887) · [#1906](https://github.com/harry0703/MoneyPrinterTurbo/pull/1906) · [#1908](https://github.com/harry0703/MoneyPrinterTurbo/pull/1908)
-        - Whisper 字幕时间处理和 SRT 字幕校正，感谢 @dsmolchanov 和 @luxiaoyu070。 [#1903](https://github.com/harry0703/MoneyPrinterTurbo/pull/1903) · [#1909](https://github.com/harry0703/MoneyPrinterTurbo/pull/1909)
-        - Docker 构建、图片上传错误提示和依赖更新，感谢 @kingjethro999。 [#1878](https://github.com/harry0703/MoneyPrinterTurbo/pull/1878) · [#1883](https://github.com/harry0703/MoneyPrinterTurbo/pull/1883) · [#1880](https://github.com/harry0703/MoneyPrinterTurbo/pull/1880) · [#1895](https://github.com/harry0703/MoneyPrinterTurbo/pull/1895)
-
-        **完整变更记录** · [v1.3.12...v1.3.13](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.12...v1.3.13)
-packaged_at: 2026-12-21T10:10:46.467905561Z
+        …
+packaged_at: 2026-12-26T10:15:24.341225492Z
 reviews:
     - id: 25842
       source:
